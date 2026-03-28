@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DELETE</title>
+</head>
+<body>
+<form method="post" action="">
+    {% csrf_token %}
+
+    {% if phone %}
+        <p>{{ phone.model }} ni o‘chirmoqchimisiz?</p>
+
+        <button type="submit">Delete</button>
+        <a href="{% url 'detail' phone.id %}">Bekor qilish</a>
+    {% else %}
+        <p>Topilmadi</p>
+    {% endif %}
+</form>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ phone.model }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #111;
+        }
+
+        .info h1 {
+            margin-top: 0;
+            color: #38bdf8;
+        }
+
+        .info p {
+            margin: 8px 0;
+            opacity: 0.9;
+        }
+
+        .price {
+            font-size: 28px;
+            margin: 20px 0;
+            color: #38bdf8;
+        }
+
+        .actions a {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .edit {
+            background: #22c55e;
+            color: black;
+        }
+
+        .delete {
+            background: #ef4444;
+            color: white;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        @media(max-width: 768px){
+            .card {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <a href="{% url 'main_phones' %}" class="back">← Orqaga</a>
+
+    {% if phone %}
+    <div class="card">
+
+        <div class="image">
+            {% if phone.image %}
+                <img src="{{ phone.image.url }}">
+            {% else %}
+                <img src="https://via.placeholder.com/400x400?text=No+Image">
+            {% endif %}
+        </div>
+
+        <div class="info">
+            <h1>{{ phone.make }} {{ phone.model }}</h1>
+
+            <div class="price">${{ phone.price }}</div>
+
+            <p><strong>Platform:</strong> {{ phone.platform }}</p>
+            <p><strong>Display:</strong> {{ phone.display }}</p>
+            <p><strong>RAM:</strong> {{ phone.memory }} GB</p>
+            <p><strong>Storage:</strong> {{ phone.storage }} GB</p>
+            <p><strong>Camera:</strong> {{ phone.camera }} MP</p>
+            <p><strong>Battery:</strong> {{ phone.battery }} mAh</p>
+
+            <div class="actions">
+                <a href="{% url 'update' phone.id %}" class="edit">✏️ Tahrirlash</a>
+                <a href="{% url 'delete' phone.id %}" class="delete">🗑 O‘chirish</a>
+            </div>
+        </div>
+
+    </div>
+    {% else %}
+        <h2>Telefon topilmadi</h2>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

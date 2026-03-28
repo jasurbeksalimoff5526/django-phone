@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Phone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            margin-top: 0;
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        input[type="file"] {
+            background: white;
+            color: black;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            background: #22c55e;
+            color: black;
+        }
+
+        .back {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: #38bdf8;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✏️ Telefonni tahrirlash</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Model</label>
+        {{ form.model }}
+
+        <label>Kompaniya</label>
+        {{ form.make }}
+
+        <label>Platform</label>
+        {{ form.platform }}
+
+        <label>Display</label>
+        {{ form.display }}
+
+        <label>RAM</label>
+        {{ form.memory }}
+
+        <label>Storage</label>
+        {{ form.storage }}
+
+        <label>Kamera</label>
+        {{ form.camera }}
+
+        <label>Batareya</label>
+        {{ form.battery }}
+
+        <label>Narx</label>
+        {{ form.price }}
+
+        <label>Rasm</label>
+        {{ form.image }}
+
+        <div class="buttons">
+            <button type="submit">💾 Saqlash</button>
+            <a href="{% url 'detail' phone.id %}" class="back">Ortga</a>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>

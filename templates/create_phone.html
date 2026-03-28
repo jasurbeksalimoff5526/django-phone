@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Telefon qo‘shish</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-top: 12px;
+        }
+
+        input, select {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            margin-top: 5px;
+        }
+
+        input[type="file"] {
+            background: white;
+            color: black;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #22c55e;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📱 Telefon qo‘shish</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Model</label>
+        {{ form.model }}
+
+        <label>Kompaniya</label>
+        {{ form.make }}
+
+        <label>Platform</label>
+        {{ form.platform }}
+
+        <label>Display</label>
+        {{ form.display }}
+
+        <label>RAM</label>
+        {{ form.memory }}
+
+        <label>Storage</label>
+        {{ form.storage }}
+
+        <label>Kamera</label>
+        {{ form.camera }}
+
+        <label>Batareya</label>
+        {{ form.battery }}
+
+        <label>Narx</label>
+        {{ form.price }}
+
+        <label>Rasm</label>
+        {{ form.image }}
+
+        <button type="submit">Saqlash</button>
+    </form>
+</div>
+
+</body>
+</html>
